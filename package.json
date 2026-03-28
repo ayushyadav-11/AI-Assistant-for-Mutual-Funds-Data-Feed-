@@ -1,0 +1,25 @@
+{
+    "name": "mysql-mcp-final",
+    "version": "1.0.0",
+    "description": "Production-ready MySQL MCP Server for Antigravity - Connect to your local database using natural language",
+    "type": "module",
+    "main": "server.js",
+    "scripts": {
+        "start": "node server.js",
+        "test": "node test-connection.js"
+    },
+    "keywords": [
+        "mcp",
+        "mysql",
+        "database",
+        "natural-language",
+        "antigravity"
+    ],
+    "author": "",
+    "license": "MIT",
+    "dependencies": {
+        "@modelcontextprotocol/sdk": "^1.0.4",
+        "mysql2": "^3.11.5",
+        "dotenv": "^16.4.7"
+    }
+}

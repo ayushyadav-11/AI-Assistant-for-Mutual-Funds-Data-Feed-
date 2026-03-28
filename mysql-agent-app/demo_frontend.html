@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MySQL Agent Chatbot - Demo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .chat-container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            width: 100%;
+            max-width: 800px;
+            height: 600px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .chat-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 20px 20px 0 0;
+            text-align: center;
+        }
+
+        .chat-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+
+        .message {
+            margin-bottom: 15px;
+            animation: fadeIn 0.3s;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .message.user {
+            text-align: right;
+        }
+
+        .message-content {
+            display: inline-block;
+            padding: 12px 18px;
+            border-radius: 18px;
+            max-width: 70%;
+        }
+
+        .message.user .message-content {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .message.bot .message-content {
+            background: white;
+            color: #333;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .content-block {
+            margin: 10px 0;
+        }
+
+        .content-block.table {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 10px 0;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        th,
+        td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        th {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            font-weight: 600;
+        }
+
+        tr:hover {
+            background: #f9f9f9;
+        }
+
+        .chart-container {
+            margin: 10px 0;
+            text-align: center;
+        }
+
+        .chart-container img {
+            max-width: 100%;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .error-block {
+            background: #fee;
+            color: #c33;
+            padding: 10px;
+            border-radius: 8px;
+            border-left: 4px solid #c33;
+        }
+
+        .chat-input {
+            display: flex;
+            padding: 20px;
+            background: white;
+            border-radius: 0 0 20px 20px;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        #messageInput {
+            flex: 1;
+            padding: 12px 18px;
+            border: 2px solid #e0e0e0;
+            border-radius: 25px;
+            font-size: 14px;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        #messageInput:focus {
+            border-color: #667eea;
+        }
+
+        #sendButton {
+            margin-left: 10px;
+            padding: 12px 30px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: transform 0.2s;
+        }
+
+        #sendButton:hover {
+            transform: scale(1.05);
+        }
+
+        #sendButton:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .loading {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #667eea;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 0.3;
+            }
+
+            50% {
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="chat-container">
+        <div class="chat-header">
+            <h1>🤖 MySQL Agent Chatbot</h1>
+            <p>Ask questions about your database!</p>
+        </div>
+
+        <div class="chat-messages" id="chatMessages">
+            <div class="message bot">
+                <div class="message-content">
+                    Hello! I'm your MySQL database assistant. Ask me anything about your data!
+                    <br><br>
+                    <strong>Try asking:</strong>
+                    <ul style="margin-top: 10px; padding-left: 20px;">
+                        <li>Top 5 AMCs by AUM</li>
+                        <li>Show me fund managers for SBI</li>
+                        <li>Visualize top 10 schemes by NAV</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="chat-input">
+            <input type="text" id="messageInput" placeholder="Type your question here..."
+                onkeypress="if(event.key==='Enter') sendMessage()">
+            <button id="sendButton" onclick="sendMessage()">Send</button>
+        </div>
+    </div>
+
+    <script>
+        let sessionId = null;
+        const API_URL = 'http://localhost:8000';
+
+        function addMessage(content, isUser = false) {
+            const messagesDiv = document.getElementById('chatMessages');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${isUser ? 'user' : 'bot'}`;
+
+            const contentDiv = document.createElement('div');
+            contentDiv.className = 'message-content';
+            contentDiv.innerHTML = content;
+
+            messageDiv.appendChild(contentDiv);
+            messagesDiv.appendChild(messageDiv);
+            messagesDiv.scrollTop = messagesDiv.scrollHeight;
+        }
+
+        function renderContentBlock(block) {
+            switch (block.type) {
+                case 'text':
+                    return `<div class="content-block text">${block.content}</div>`;
+
+                case 'table':
+                    const { columns, rows } = block.content;
+                    let tableHTML = '<div class="content-block table"><table>';
+
+                    // Header
+                    tableHTML += '<thead><tr>';
+                    columns.forEach(col => {
+                        tableHTML += `<th>${col}</th>`;
+                    });
+                    tableHTML += '</tr></thead>';
+
+                    // Rows
+                    tableHTML += '<tbody>';
+                    rows.forEach(row => {
+                        tableHTML += '<tr>';
+                        columns.forEach(col => {
+                            tableHTML += `<td>${row[col] !== null ? row[col] : 'N/A'}</td>`;
+                        });
+                        tableHTML += '</tr>';
+                    });
+                    tableHTML += '</tbody></table></div>';
+
+                    return tableHTML;
+
+                case 'chart':
+                    const htmlUrl = `${API_URL}${block.content.html_url}`;
+                    const pngUrl = `${API_URL}${block.content.png_url}`;
+                    return `
+                        <div class="content-block chart">
+                            <div class="chart-container">
+                                <iframe 
+                                    src="${htmlUrl}" 
+                                    style="width: 100%; height: 600px; border: none; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.1);"
+                                    scrolling="no"
+                                ></iframe>
+                                <div style="margin-top: 10px; text-align: center;">
+                                    <a href="${pngUrl}" download="${block.content.png_filename}" 
+                                       style="display: inline-block; padding: 8px 16px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; text-decoration: none; border-radius: 20px; font-size: 12px;">
+                                        📥 Download PNG
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+
+                case 'error':
+                    return `<div class="content-block error-block">⚠️ ${block.content}</div>`;
+
+                default:
+                    return `<div class="content-block">${JSON.stringify(block.content)}</div>`;
+            }
+        }
+
+        async function sendMessage() {
+            const input = document.getElementById('messageInput');
+            const sendButton = document.getElementById('sendButton');
+            const question = input.value.trim();
+
+            if (!question) return;
+
+            // Add user message
+            addMessage(question, true);
+            input.value = '';
+            sendButton.disabled = true;
+
+            // Show loading
+            addMessage('<span class="loading"></span> Thinking...');
+
+            try {
+                const response = await fetch(`${API_URL}/query/structured`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        question: question,
+                        session_id: sessionId
+                    })
+                });
+
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+
+                const data = await response.json();
+
+                // Store session ID
+                sessionId = data.session_id;
+
+                // Remove loading message
+                const messages = document.getElementById('chatMessages');
+                messages.removeChild(messages.lastChild);
+
+                // Render content blocks
+                let responseHTML = '';
+                data.blocks.forEach(block => {
+                    responseHTML += renderContentBlock(block);
+                });
+
+                addMessage(responseHTML);
+
+            } catch (error) {
+                // Remove loading message
+                const messages = document.getElementById('chatMessages');
+                messages.removeChild(messages.lastChild);
+
+                addMessage(`<div class="error-block">Error: ${error.message}</div>`);
+            } finally {
+                sendButton.disabled = false;
+                input.focus();
+            }
+        }
+    </script>
+</body>
+
+</html>

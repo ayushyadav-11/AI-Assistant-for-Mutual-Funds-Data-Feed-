@@ -1,0 +1,17 @@
+{
+    "mcpServers": {
+        "mysql-database": {
+            "command": "node",
+            "args": [
+                "C:\\Users\\acer\\Downloads\\mysql-mcp-final\\server.js"
+            ],
+            "env": {
+                "MYSQL_HOST": "localhost",
+                "MYSQL_PORT": "3306",
+                "MYSQL_DATABASE": "fundzpark_uat",
+                "MYSQL_USER": "root",
+                "MYSQL_PASSWORD": "root"
+            }
+        }
+    }
+}

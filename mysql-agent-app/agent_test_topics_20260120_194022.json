@@ -1,0 +1,105 @@
+{
+  "timestamp": "20260120_194022",
+  "results": [
+    {
+      "topic": "AMC Overview",
+      "question": "List the top 5 AMCs by total AUM.",
+      "passed": true
+    },
+    {
+      "topic": "AMC Overview",
+      "question": "What are the details of the AMC named 'SBI Mutual Fund'?",
+      "passed": true
+    },
+    {
+      "topic": "AMC Overview",
+      "question": "Who are the key persons for 'HDFC Mutual Fund'?",
+      "passed": true
+    },
+    {
+      "topic": "AMC Overview",
+      "question": "Show the quarterly AUM growth for 'Axis Mutual Fund' for the last year.",
+      "passed": true
+    },
+    {
+      "topic": "AMC Overview",
+      "question": "Which AMCs have the highest number of schemes?",
+      "passed": true
+    },
+    {
+      "topic": "Scheme Performance",
+      "question": "Which are the top 5 performing schemes based on 1-year returns?",
+      "passed": true
+    },
+    {
+      "topic": "Scheme Performance",
+      "question": "Compare the 3-year returns of 'SBI Bluechip Fund' vs 'HDFC Top 100 Fund'.",
+      "passed": true
+    },
+    {
+      "topic": "Scheme Performance",
+      "question": "Show me the NAV trends for 'Axis Long Term Equity Fund' for the last 6 months.",
+      "passed": true
+    },
+    {
+      "topic": "Scheme Performance",
+      "question": "List schemes with negative returns in the last 1 year.",
+      "passed": true
+    },
+    {
+      "topic": "Scheme Performance",
+      "question": "What is the average return of Equity schemes vs Debt schemes?",
+      "passed": true
+    },
+    {
+      "topic": "SIP Analysis",
+      "question": "Which schemes offer the lowest minimum SIP amount?",
+      "passed": true
+    },
+    {
+      "topic": "SIP Analysis",
+      "question": "List all schemes that allow a daily SIP frequency.",
+      "passed": true
+    },
+    {
+      "topic": "SIP Analysis",
+      "question": "What is the minimum investment for 'SBI Small Cap Fund'?",
+      "passed": true
+    },
+    {
+      "topic": "SIP Analysis",
+      "question": "List the top 5 schemes with SIP facility available.",
+      "passed": true
+    },
+    {
+      "topic": "SIP Analysis",
+      "question": "Are there any schemes that do NOT allow SIP?",
+      "passed": true
+    },
+    {
+      "topic": "Fund Categories",
+      "question": "List all Large Cap funds.",
+      "passed": true
+    },
+    {
+      "topic": "Fund Categories",
+      "question": "How many schemes fall under the 'High Risk' category?",
+      "passed": true
+    },
+    {
+      "topic": "Fund Categories",
+      "question": "Show the distribution of schemes by Asset Class (Equity, Debt, Hybrid).",
+      "passed": true
+    },
+    {
+      "topic": "Fund Categories",
+      "question": "Which AMC has the most number of Small Cap funds?",
+      "passed": true
+    },
+    {
+      "topic": "Fund Categories",
+      "question": "List all schemes tracked by the benchmark 'Nifty 50'.",
+      "passed": true
+    }
+  ]
+}

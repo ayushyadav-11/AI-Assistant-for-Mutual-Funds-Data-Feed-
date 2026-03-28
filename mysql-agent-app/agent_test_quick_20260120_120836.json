@@ -1,0 +1,28 @@
+{
+  "timestamp": "20260120_120836",
+  "total": 4,
+  "passed": 3,
+  "failed": 1,
+  "results": [
+    {
+      "name": "Top AMCs with Bar Chart",
+      "question": "Show me the top 5 AMCs by total AUM with a bar chart",
+      "passed": true
+    },
+    {
+      "name": "Scheme Distribution Pie Chart",
+      "question": "Show me the distribution of schemes by category as a pie chart",
+      "passed": false
+    },
+    {
+      "name": "Simple Scheme Count",
+      "question": "How many schemes are there in total?",
+      "passed": true
+    },
+    {
+      "name": "Fund Manager List",
+      "question": "List the top 10 fund managers",
+      "passed": true
+    }
+  ]
+}

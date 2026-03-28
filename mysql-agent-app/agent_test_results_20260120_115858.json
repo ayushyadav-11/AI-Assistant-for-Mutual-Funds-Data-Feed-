@@ -1,0 +1,118 @@
+{
+  "total_scenarios": 6,
+  "passed_scenarios": 0,
+  "failed_scenarios": 6,
+  "total_queries": 12,
+  "passed_queries": 4,
+  "failed_queries": 8,
+  "details": [
+    {
+      "name": "Basic AMC Information",
+      "queries": [
+        {
+          "question": "Show me the top 5 AMCs by total AUM",
+          "is_followup": false,
+          "passed": false,
+          "has_response": true
+        },
+        {
+          "question": "What about the next 5?",
+          "is_followup": true,
+          "passed": false,
+          "has_response": false
+        }
+      ],
+      "passed": false
+    },
+    {
+      "name": "Scheme Analysis with Visualization",
+      "queries": [
+        {
+          "question": "Show me the distribution of schemes by category as a pie chart",
+          "is_followup": false,
+          "passed": false,
+          "has_response": true
+        },
+        {
+          "question": "How many schemes are in the largest category?",
+          "is_followup": true,
+          "passed": true,
+          "has_response": true
+        }
+      ],
+      "passed": false
+    },
+    {
+      "name": "Time Series Analysis",
+      "queries": [
+        {
+          "question": "Show me the AUM trend for SBI Mutual Fund over time as a line chart",
+          "is_followup": false,
+          "passed": false,
+          "has_response": true
+        },
+        {
+          "question": "What was the highest AUM value?",
+          "is_followup": true,
+          "passed": true,
+          "has_response": true
+        }
+      ],
+      "passed": false
+    },
+    {
+      "name": "Complex Analytics",
+      "queries": [
+        {
+          "question": "Compare the total AUM of the top 10 AMCs with a bar chart",
+          "is_followup": false,
+          "passed": false,
+          "has_response": false
+        },
+        {
+          "question": "Which one has the most schemes?",
+          "is_followup": true,
+          "passed": true,
+          "has_response": true
+        }
+      ],
+      "passed": false
+    },
+    {
+      "name": "NAV Analysis",
+      "queries": [
+        {
+          "question": "Show me schemes with NAV greater than 100",
+          "is_followup": false,
+          "passed": false,
+          "has_response": false
+        },
+        {
+          "question": "Show the NAV distribution as a histogram",
+          "is_followup": true,
+          "passed": false,
+          "has_response": false
+        }
+      ],
+      "passed": false
+    },
+    {
+      "name": "Fund Manager Information",
+      "queries": [
+        {
+          "question": "List all fund managers",
+          "is_followup": false,
+          "passed": true,
+          "has_response": true
+        },
+        {
+          "question": "How many schemes does each manager handle?",
+          "is_followup": true,
+          "passed": false,
+          "has_response": false
+        }
+      ],
+      "passed": false
+    }
+  ]
+}
